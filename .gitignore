@@ -1,0 +1,11 @@
+
+venv/
+.env
+text.html
+del_cash.py
+staticfiles
+.vscode/
+help.me
+construction_contact.rar
+construction02.rar
+**/__pycache__

@@ -1,0 +1,59 @@
+{% extends "main-template.html" %}
+{% load static %}
+
+{% block title %}Services | Construction Inc.{% endblock title %}
+
+{% block content %}
+<main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">Services</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li class="current">Services</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="services section">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4">
+                {% if services %}
+                    {% for service in services %}
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter 1 100|add:100 %}">
+                        <div class="service-card {% if forloop.counter == 2 %}featured{% endif %}">
+                            {% if forloop.counter == 2 %}
+                            <div class="service-badge">Most Requested</div>
+                            {% endif %}
+                            <div class="service-icon">
+                                <i class="bi {% if forloop.counter == 1 %}bi-building{% elif forloop.counter == 2 %}bi-house{% else %}bi-gear{% endif %}"></i>
+                            </div>
+                            <h3>{{ service.name }}</h3>
+                            <p>{{ service.description|truncatewords:20 }}</p>
+                            <div class="service-features">
+                                {% for feature in service.features|slice:":3" %}
+                                <span><i class="bi bi-check-circle"></i> {{ feature }}</span>
+                                {% endfor %}
+                            </div>
+                            <a href="{% url 'services:services_details_with_id' pk=service.id %}" class="service-link">
+                                Learn More <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12">
+                        <p class="text-center">No services available at the moment. Please add services in admin panel.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+</main>
+{% endblock content %}

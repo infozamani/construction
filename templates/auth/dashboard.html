@@ -1,0 +1,175 @@
+<!-- templates/auth/dashboard.html -->
+{% extends "main-template.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Construction Inc.{% endblock title %}
+
+{% block content %}
+<main class="main">
+    <section class="section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow border-0">
+                        <div class="card-header bg-dark text-white py-4">
+                            <h2 class="mb-0 text-white">Dashboard</h2>
+                            <p class="mb-0 opacity-75">Welcome to your construction dashboard</p>
+                        </div>
+                        <div class="card-body p-5">
+                            <div class="row">
+                                <div class="col-md-4 mb-4">
+                                    <div class="card border-0 shadow-sm h-100">
+                                        <div class="card-body text-center">
+                                            <i class="bi bi-person-circle display-4 text-primary mb-3"></i>
+                                            <h5>Profile</h5>
+                                            <p>View and update your personal information</p>
+                                            <a href="/api/auth/profile/" class="btn btn-outline-primary">Go to Profile</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4 mb-4">
+                                    <div class="card border-0 shadow-sm h-100">
+                                        <div class="card-body text-center">
+                                            <i class="bi bi-house-gear display-4 text-warning mb-3"></i>
+                                            <h5>Projects</h5>
+                                            <p>Track your construction projects</p>
+                                            <button class="btn btn-outline-warning">Coming Soon</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4 mb-4">
+                                    <div class="card border-0 shadow-sm h-100">
+                                        <div class="card-body text-center">
+                                            <i class="bi bi-chat-dots display-4 text-success mb-3"></i>
+                                            <h5>Messages</h5>
+                                            <p>Check your messages and notifications</p>
+                                            <button class="btn btn-outline-success">Coming Soon</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-5 pt-4 border-top">
+                                <h4 class="mb-3">Account Information</h4>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Email:</strong> <span id="user-email">Loading...</span></p>
+                                        <p><strong>Status:</strong> <span id="user-status" class="badge bg-success">Active</span></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Member Since:</strong> <span id="join-date">Loading...</span></p>
+                                        <p><strong>Last Login:</strong> <span id="last-login">Loading...</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+// Load user data
+async function loadUserData() {
+    console.log("🔍 Loading user data...");
+    
+    const token = localStorage.getItem('access_token');
+    const userEmail = localStorage.getItem('user_email');
+    
+    console.log("Token exists:", !!token);
+    console.log("Email:", userEmail);
+    
+    if (!token || !userEmail) {
+        console.log("❌ No token or email found, redirecting to login...");
+        window.location.href = '/api/auth/login-page/';
+        return;
+    }
+    
+    // Display basic info
+    document.getElementById('user-email').textContent = userEmail;
+    
+    try {
+        console.log("📤 Fetching profile data...");
+        
+        const response = await fetch('/api/auth/profile/api/', {
+            headers: {
+                'Authorization': 'Bearer ' + token,
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            }
+        });
+        
+        console.log("📨 Response status:", response.status);
+        console.log("📨 Response headers:", response.headers);
+        
+        if (response.status === 401) {
+            console.log("❌ Token expired or invalid");
+            localStorage.clear();
+            showAlert('Session expired. Please login again.', 'warning');
+            setTimeout(() => window.location.href = '/api/auth/login-page/', 2000);
+            return;
+        }
+        
+        if (!response.ok) {
+            console.log("❌ Failed to load profile, status:", response.status);
+            throw new Error('Failed to load profile');
+        }
+        
+        const data = await response.json();
+        console.log("✅ Profile data loaded:", data);
+        
+        // Update UI
+        document.getElementById('user-status').textContent = 
+            data.is_verified ? 'Verified' : 'Pending';
+        document.getElementById('user-status').className = 
+            data.is_verified ? 'badge bg-success' : 'badge bg-warning';
+            
+    } catch (error) {
+        console.error('❌ Error loading user data:', error);
+        showAlert('Error loading profile data: ' + error.message, 'danger');
+    }
+}
+
+// تابع نمایش alert
+function showAlert(message, type) {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+    alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    const container = document.getElementById('alert-container') || document.body;
+    if (!document.getElementById('alert-container')) {
+        const newContainer = document.createElement('div');
+        newContainer.id = 'alert-container';
+        newContainer.className = 'container mt-3';
+        document.querySelector('main').prepend(newContainer);
+        newContainer.appendChild(alertDiv);
+    } else {
+        document.getElementById('alert-container').innerHTML = '';
+        document.getElementById('alert-container').appendChild(alertDiv);
+    }
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("🚀 Dashboard page loaded");
+    loadUserData();
+    
+    // Set join date (simplified for now)
+    const now = new Date();
+    document.getElementById('join-date').textContent = now.toLocaleDateString();
+    document.getElementById('last-login').textContent = 'Just now';
+    
+    // Update header
+    if (typeof updateAuthUI === 'function') {
+        updateAuthUI();
+    }
+});
+</script>
+{% endblock content %}

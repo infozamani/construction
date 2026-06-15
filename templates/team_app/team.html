@@ -1,0 +1,138 @@
+{% extends "main-template.html" %}
+{% load static %}
+
+{% block title %}Our Team | Construction Inc.{% endblock title %}
+
+{% block content %}
+
+<!-- Page Title -->
+<div class="page-title light-background">
+    <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">Our Team</h1>
+        <nav class="breadcrumbs">
+            <ol>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li class="current">Team</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Team Section -->
+<section id="team" class="team section">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+            
+            <!-- اعضای ویژه (Featured) - کارت‌های بزرگ -->
+            {% for member in featured_members %}
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter 1 100 %}">
+                <div class="team-card featured">
+                    <div class="team-header">
+                        <div class="team-image">
+                            {% if member.photo %}
+                            <img src="{{ member.photo.url }}" class="img-fluid" alt="{{ member.name }}">
+                            {% else %}
+                            <img src="{{ media_url }}img/construction/team-{{ forloop.counter }}.webp" class="img-fluid" alt="{{ member.name }}">
+                            {% endif %}
+                            {% if member.experience_years > 0 %}
+                            <div class="experience-badge">{{ member.experience_years }}+ Years</div>
+                            {% endif %}
+                        </div>
+                        <div class="team-info">
+                            <h4>{{ member.name }}</h4>
+                            <span class="position">{{ member.role }}</span>
+                            <div class="contact-info">
+                                {% if member.email %}
+                                <a href="mailto:{{ member.email }}"><i class="bi bi-envelope"></i> {{ member.email }}</a>
+                                {% endif %}
+                                {% if member.phone %}
+                                <a href="tel:{{ member.phone }}"><i class="bi bi-telephone"></i> {{ member.phone }}</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-details">
+                        <p>{{ member.bio|default:"Experienced professional dedicated to excellence in construction."|truncatewords:30 }}</p>
+                        <div class="credentials">
+                            {% for cred in member.get_credentials_list|slice:":2" %}
+                            <div class="cred-item">
+                                <i class="bi bi-award"></i>
+                                <span>{{ cred }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="social-links">
+                            {% if member.linkedin %}
+                            <a href="{{ member.linkedin }}" target="_blank"><i class="bi bi-linkedin"></i></a>
+                            {% endif %}
+                            {% if member.twitter %}
+                            <a href="{{ member.twitter }}" target="_blank"><i class="bi bi-twitter-x"></i></a>
+                            {% endif %}
+                            {% if member.facebook %}
+                            <a href="{{ member.facebook }}" target="_blank"><i class="bi bi-facebook"></i></a>
+                            {% endif %}
+                            {% if member.instagram %}
+                            <a href="{{ member.instagram }}" target="_blank"><i class="bi bi-instagram"></i></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- سایر اعضا - کارت‌های جمع و جور -->
+            {% for member in regular_members %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter 1 100|add:100 %}">
+                <div class="team-card compact">
+                    <div class="member-photo">
+                        {% if member.photo %}
+                        <img src="{{ member.photo.url }}" class="img-fluid" alt="{{ member.name }}">
+                        {% else %}
+                        <img src="{{ media_url }}img/construction/team-{{ forloop.counter|add:8 }}.webp" class="img-fluid" alt="{{ member.name }}">
+                        {% endif %}
+                        <div class="hover-overlay">
+                            <div class="overlay-content">
+                                <h5>{{ member.name }}</h5>
+                                <span>{{ member.role }}</span>
+                                <div class="quick-contact">
+                                    {% if member.email %}
+                                    <a href="mailto:{{ member.email }}"><i class="bi bi-envelope"></i></a>
+                                    {% endif %}
+                                    {% if member.phone %}
+                                    <a href="tel:{{ member.phone }}"><i class="bi bi-telephone"></i></a>
+                                    {% endif %}
+                                    {% if member.linkedin %}
+                                    <a href="{{ member.linkedin }}" target="_blank"><i class="bi bi-linkedin"></i></a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-summary">
+                        <h5>{{ member.name }}</h5>
+                        <span>{{ member.role }}</span>
+                        <div class="skills">
+                            {% for skill in member.get_skills_list|slice:":2" %}
+                            <span class="skill-tag">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+            {% if not featured_members and not regular_members %}
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <p>No team members available at the moment. Please add team members in admin panel.</p>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock content %}

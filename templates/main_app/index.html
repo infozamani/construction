@@ -1,0 +1,424 @@
+{% extends "main-template.html" %}
+
+{% block title %}Home - Construction Company{% endblock title %}
+
+{% block content %}
+<main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content" data-aos="fade-right" data-aos-delay="200">
+                        <span class="subtitle">Excellence in Construction</span>
+                        <h1>Building Tomorrow's Landmarks Today</h1>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam et purus a odio finibus bibendum in sit amet leo. Mauris feugiat at orci maximus feugiat.</p>
+
+                        <div class="hero-buttons">
+                            <a href="#" class="btn-primary">Request a Quote</a>
+                            <a href="#" class="btn-secondary">Our Projects</a>
+                        </div>
+
+                        <div class="trust-badges">
+                            <div class="badge-item">
+                                <i class="bi bi-building-check"></i>
+                                <div class="badge-text">
+                                    <span class="count">25+</span>
+                                    <span class="label">Years Experience</span>
+                                </div>
+                            </div>
+                            <div class="badge-item">
+                                <i class="bi bi-trophy"></i>
+                                <div class="badge-text">
+                                    <span class="count">{{ projects.count|default:"500+" }}</span>
+                                    <span class="label">Projects Completed</span>
+                                </div>
+                            </div>
+                            <div class="badge-item">
+                                <i class="bi bi-people"></i>
+                                <div class="badge-text">
+                                    <span class="count">300+</span>
+                                    <span class="label">Satisfied Clients</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+                    <div class="hero-image">
+                        <img src="{{ media_url }}img/construction/showcase-3.webp" alt="Construction Project" class="img-fluid">
+                        <div class="image-badge">
+                            <span>ISO 9001:2015</span>
+                            <p>Certified Construction</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services section">
+        <div class="container section-title">
+            <h2>Services</h2>
+            <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        </div>
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4">
+                {% for service in services %}
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter 1 100|add:100 %}">
+                    <div class="service-card {% if forloop.counter == 2 %}featured{% endif %}">
+                        {% if forloop.counter == 2 %}
+                        <div class="service-badge">Most Requested</div>
+                        {% endif %}
+                        <div class="service-icon">
+                            <i class="bi {% if forloop.counter == 1 %}bi-building{% elif forloop.counter == 2 %}bi-house{% else %}bi-gear{% endif %}"></i>
+                        </div>
+                        <h3>{{ service.name }}</h3>
+                        <p>{{ service.description|truncatewords:20 }}</p>
+                        <div class="service-features">
+                            {% for feature in service.features|slice:":3" %}
+                            <span><i class="bi bi-check-circle"></i> {{ feature }}</span>
+                            {% endfor %}
+                        </div>
+                        <a href="{% url "services:services_details_with_id" pk=service.id%}" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <p class="text-center">No services available at the moment.</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-image-block">
+                        <img src="{{ media_url }}img/construction/project-1.webp" alt="Construction Services" class="img-fluid">
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-list-block">
+                        <h3>Additional Services</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.</p>
+
+                        <div class="service-list">
+                            <div class="service-list-item" data-aos="fade-up" data-aos-delay="100">
+                                <div class="service-list-icon">
+                                    <i class="bi bi-rulers"></i>
+                                </div>
+                                <div class="service-list-content">
+                                    <h4>Architectural Design</h4>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vitae imperdiet neque.</p>
+                                </div>
+                            </div>
+
+                            <div class="service-list-item" data-aos="fade-up" data-aos-delay="200">
+                                <div class="service-list-icon">
+                                    <i class="bi bi-calendar-check"></i>
+                                </div>
+                                <div class="service-list-content">
+                                    <h4>Project Management</h4>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer lacinia dui lectus.</p>
+                                </div>
+                            </div>
+
+                            <div class="service-list-item" data-aos="fade-up" data-aos-delay="300">
+                                <div class="service-list-icon">
+                                    <i class="bi bi-tools"></i>
+                                </div>
+                                <div class="service-list-content">
+                                    <h4>Renovation &amp; Remodeling</h4>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur in nulla ut magna.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-container text-center mt-5" data-aos="fade-up" data-aos-delay="300">
+                <h3>Ready to Start Your Construction Project?</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.</p>
+                <a href="#" class="btn btn-cta">Request a Free Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects section">
+        <div class="container section-title">
+            <h2>Projects</h2>
+            <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        </div>
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="projects-grid">
+                {% for project in projects %}
+                <div class="project-item" data-aos="zoom-in" data-aos-delay="{% widthratio forloop.counter 1 100|add:100 %}">
+                    <div class="project-content">
+                        <div class="project-header">
+                            <span class="project-category">{{ project.category }}</span>
+                            <span class="project-status {% if project.status == 'Completed' %}completed{% elif project.status == 'In Progress' %}in-progress{% else %}planning{% endif %}">
+                                {{ project.status }}
+                            </span>
+                        </div>
+                        <h3 class="project-title">{{ project.title }}</h3>
+                        <div class="project-details">
+                            <div class="project-info">
+                                <p>{{ project.description|truncatewords:20 }}</p>
+                                <div class="project-specs">
+                                    <span class="spec-item">
+                                        <i class="bi bi-geo-alt"></i>
+                                        {{ project.location }}
+                                    </span>
+                                    <span class="spec-item">
+                                        <i class="bi bi-calendar-check"></i>
+                                        {{ project.created_at|date:"Y" }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="project-location">
+                                <i class="bi bi-geo-alt-fill"></i>
+                                <span>{{ project.location }}</span>
+                            </div>
+                        </div>
+                        <a href="{% url "projects:projects_details_with_id" pk=project.id%}" class="project-link">
+                            <span>View Project</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="project-visual">
+                        {% if project.image %}
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}" class="img-fluid">
+                        {% else %}
+                        <img src="{{ media_url }}img/construction/project-{{ forloop.counter|add:1 }}.webp" alt="{{ project.title }}" class="img-fluid">
+                        {% endif %}
+                        <div class="project-badge">
+                            <i class="bi bi-award"></i>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <p class="text-center">No projects available at the moment.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="testimonials-slider swiper init-swiper">
+                <script type="application/json" class="swiper-config">
+                    {
+                        "loop": true,
+                        "speed": 600,
+                        "autoplay": { "delay": 5000 },
+                        "slidesPerView": 1,
+                        "spaceBetween": 30,
+                        "pagination": {
+                            "el": ".swiper-pagination",
+                            "type": "bullets",
+                            "clickable": true
+                        },
+                        "navigation": {
+                            "nextEl": ".swiper-button-next",
+                            "prevEl": ".swiper-button-prev"
+                        }
+                    }
+                </script>
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-slide" data-aos="fade-up" data-aos-delay="200">
+                            <div class="testimonial-header">
+                                <div class="stars-rating">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <div class="quote-icon">
+                                    <i class="bi bi-quote"></i>
+                                </div>
+                            </div>
+                            <div class="testimonial-body">
+                                <p>"Outstanding service quality and innovative solutions have completely transformed our business processes, resulting in enhanced productivity and exceptional customer satisfaction throughout our organization."</p>
+                            </div>
+                            <div class="testimonial-footer">
+                                <div class="author-info">
+                                    <img src="{{ media_url }}img/person/person-f-12.webp" alt="Author" class="author-avatar">
+                                    <div class="author-details">
+                                        <h4>Sophia Martinez</h4>
+                                        <span class="role">Operations Director</span>
+                                        <span class="company">TechVision Corp</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-navigation-wrapper">
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team section">
+        <div class="container section-title">
+            <h2>Team</h2>
+            <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        </div>
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4">
+                {% for member in team_members %}
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter 1 100|add:100 %}">
+                    <div class="team-card compact">
+                        <div class="member-photo">
+                            {% if member.photo %}
+                            <img src="{{ member.photo.url }}" class="img-fluid" alt="{{ member.name }}">
+                            {% else %}
+                            <img src="{{ media_url }}img/construction/team-{{ forloop.counter }}.webp" class="img-fluid" alt="{{ member.name }}">
+                            {% endif %}
+                            <div class="hover-overlay">
+                                <div class="overlay-content">
+                                    <h5>{{ member.name }}</h5>
+                                    <span>{{ member.role }}</span>
+                                    <div class="quick-contact">
+                                        <a href="#"><i class="bi bi-envelope"></i></a>
+                                        <a href="#"><i class="bi bi-telephone"></i></a>
+                                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="member-summary">
+                            <h5>{{ member.name }}</h5>
+                            <span>{{ member.role }}</span>
+                            <div class="skills">
+                                {% for skill in member.skills|slice:":2" %}
+                                <span class="skill-tag">{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <p class="text-center">No team members available at the moment.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action Section -->
+    <section id="call-to-action" class="call-to-action section light-background">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="cta-hero-content" data-aos="fade-right" data-aos-delay="200">
+                        <div class="badge-wrapper">
+                            <span class="cta-badge">
+                                <i class="bi bi-shield-check"></i>
+                                Licensed &amp; Bonded Since 2008
+                            </span>
+                        </div>
+                        <h2>Transform Your Space with Expert Construction Services</h2>
+                        <p>Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae. Mauris viverra veniam sit amet lacus cursus venenatis.</p>
+                        <div class="feature-highlights">
+                            <div class="highlight-item">
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Free project consultation and detailed estimates</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Comprehensive insurance coverage for all projects</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>24/7 emergency response and support services</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="cta-form-section" data-aos="fade-left" data-aos-delay="300">
+                        <div class="form-container">
+                            <div class="form-header">
+                                <h3>Request Your Free Quote</h3>
+                                <p>Get started with your next construction project today</p>
+                            </div>
+
+                            <form method="post" action="{% url 'submit_quote' %}" class="quote-form">
+                                {% csrf_token %}
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <input type="tel" name="phone" class="form-control" placeholder="Phone Number" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <select name="project_type" class="form-control" required>
+                                                <option value="">Select Project Type</option>
+                                                <option value="residential">Residential Construction</option>
+                                                <option value="commercial">Commercial Building</option>
+                                                <option value="renovation">Renovation &amp; Remodeling</option>
+                                                <option value="industrial">Industrial Projects</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <textarea name="details" class="form-control" rows="4" placeholder="Project Details" required></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-actions mt-3">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-send"></i>
+                                        Send Quote Request
+                                    </button>
+                                    <div class="contact-alternative mt-2">
+                                        <span>Or call us directly:</span>
+                                        <a href="tel:+15558921567" class="phone-link">
+                                            <i class="bi bi-telephone-fill"></i>
+                                            +1 (555) 892-1567
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+{% endblock content %}

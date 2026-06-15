@@ -1,0 +1,235 @@
+{% extends "main-template.html" %}
+{% load static %}
+
+{% block title %}Verify Your Account | Construction Inc.{% endblock title %}
+
+{% block content %}
+<main class="main">
+    <section class="section">
+        <div class="container" data-aos="fade-up">
+            <div class="row justify-content-center" style="margin-top: 100px; margin-bottom: 100px;">
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-lg p-4">
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold" style="color: #313943;">تایید ایمیل شما</h2>
+                            <p class="text-muted">یک کد تایید ۶ رقمی به ایمیل شما ارسال شد.</p>
+                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                <i class="bi bi-terminal me-2"></i>
+                                <strong>حالت توسعه:</strong> کد OTP را در ترمینال سرور مشاهده کنید
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        </div>
+
+                        <div id="verification-container">
+                            <form id="verifyForm">
+                                {% csrf_token %}
+                                <div class="mb-4 text-center">
+                                    <label class="form-label d-block text-start fw-bold mb-3">کد ۶ رقمی را وارد کنید</label>
+                                    <div class="d-flex justify-content-center mb-2">
+                                        <input type="text" id="otp-code" class="form-control text-center otp-input" 
+                                               placeholder="7 2 1 5 4 7" maxlength="6" inputmode="numeric"
+                                               style="font-size: 2rem; letter-spacing: 0.8rem; height: 70px; border: 3px solid #feb900; border-radius: 12px;">
+                                    </div>
+                                    <div class="form-text text-start mt-2">
+                                        <i class="bi bi-envelope me-1"></i>
+                                        ایمیل: <span id="pending-email" class="fw-bold text-primary"></span>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn w-100 p-3 fw-bold fs-5 verify-button" 
+                                        style="background: linear-gradient(135deg, #feb900, #ff9800); color: #fff; border-radius: 8px; border: none;">
+                                    <span id="button-text">تایید حساب</span>
+                                    <span id="button-spinner" class="spinner-border spinner-border-sm ms-2 d-none" role="status"></span>
+                                </button>
+                            </form>
+
+                            <div id="verify-message" class="mt-4"></div>
+                            
+                            <div class="text-center mt-4 pt-3 border-top">
+                                <a href="/api/auth/register-page/" class="text-decoration-none" style="color: #feb900;">
+                                    <i class="bi bi-arrow-right-circle me-1"></i> بازگشت به ثبت‌نام
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<style>
+.otp-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(254, 185, 0, 0.25) !important;
+    border-color: #feb900 !important;
+}
+
+.verify-button:hover {
+    background: linear-gradient(135deg, #ff9800, #f57c00) !important;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+.verify-button:active {
+    transform: translateY(0);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Verify page loaded');
+    
+    // ۱. نمایش ایمیل ذخیره شده
+    const email = localStorage.getItem('pending_email');
+    if (email) {
+        document.getElementById('pending-email').textContent = email;
+        console.log('Email loaded from localStorage:', email);
+        
+        // همچنین ایمیل را در یک data attribute ذخیره می‌کنیم
+        document.getElementById('verifyForm').setAttribute('data-email', email);
+    } else {
+        console.error('No pending email found in localStorage!');
+        showMessage('هیچ ایمیل در انتظار تایید یافت نشد. لطفاً مجدداً ثبت‌نام کنید.', 'danger');
+        
+        // بعد از 3 ثانیه به صفحه ثبت‌نام بازگرد
+        setTimeout(() => {
+            window.location.href = '/api/auth/register-page/';
+        }, 3000);
+        return;
+    }
+    
+    // ۲. فاکوس روی input کد
+    const otpInput = document.getElementById('otp-code');
+    otpInput.focus();
+    
+    // ۳. اعتبارسنجی real-time کد
+    otpInput.addEventListener('input', function(e) {
+        this.value = this.value.replace(/[^0-9]/g, '');
+        if (this.value.length === 6) {
+            console.log('Auto-submitting 6-digit code...');
+            document.getElementById('verifyForm').dispatchEvent(new Event('submit'));
+        }
+    });
+});
+
+// تابع نمایش پیام
+function showMessage(message, type = 'info') {
+    const msgDiv = document.getElementById('verify-message');
+    const alertClass = type === 'success' ? 'alert-success' : 
+                      type === 'danger' ? 'alert-danger' : 
+                      type === 'warning' ? 'alert-warning' : 'alert-info';
+    
+    msgDiv.innerHTML = `
+        <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    `;
+    
+    // اسکرول به پیام
+    msgDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ۴. مدیریت فرم verify
+document.getElementById('verifyForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    console.log('Form submitted');
+    
+    const code = document.getElementById('otp-code').value.trim();
+    const email = localStorage.getItem('pending_email') || this.getAttribute('data-email');
+    const button = document.querySelector('.verify-button');
+    const buttonText = document.getElementById('button-text');
+    const buttonSpinner = document.getElementById('button-spinner');
+    const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+    console.log('Verification attempt:', { email, code });
+
+    // اعتبارسنجی اولیه
+    if (!code || code.length !== 6 || !/^\d{6}$/.test(code)) {
+        showMessage('لطفاً یک کد ۶ رقمی معتبر وارد کنید', 'danger');
+        document.getElementById('otp-code').focus();
+        return;
+    }
+
+    // غیرفعال کردن دکمه و نمایش spinner
+    button.disabled = true;
+    button.style.opacity = '0.8';
+    buttonText.textContent = 'در حال تایید...';
+    buttonSpinner.classList.remove('d-none');
+
+    try {
+        console.log('Sending request to /api/auth/verify/ ...');
+        
+        const response = await fetch('/api/auth/verify/', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrftoken,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({ 
+                email: email, 
+                code: code 
+            })
+        });
+
+        console.log('Response status:', response.status);
+        console.log('Response headers:', Object.fromEntries(response.headers.entries()));
+        
+        const data = await response.json();
+        console.log('Response data:', data);
+
+        if (response.ok) {
+            // موفقیت
+            showMessage('<i class="bi bi-check-circle-fill me-2"></i> حساب شما با موفقیت تایید شد! در حال انتقال به صفحه ورود...', 'success');
+            
+            // پاک کردن localStorage
+            localStorage.removeItem('pending_email');
+            console.log('LocalStorage cleared');
+            
+            // غیرفعال کردن فرم
+            document.getElementById('verifyForm').reset();
+            buttonText.textContent = 'تایید شد ✓';
+            
+            // هدایت به صفحه لاگین بعد از 2 ثانیه
+            setTimeout(() => { 
+                console.log('Redirecting to login page...');
+                window.location.href = '/api/auth/login-page/'; 
+            }, 2000);
+            
+        } else {
+            // خطا
+            const errorMsg = data.error || 'کد تایید نامعتبر است';
+            showMessage(`<i class="bi bi-exclamation-triangle-fill me-2"></i> ${errorMsg}`, 'danger');
+            
+            // فعال کردن مجدد دکمه
+            button.disabled = false;
+            button.style.opacity = '1';
+            buttonText.textContent = 'تایید حساب';
+            buttonSpinner.classList.add('d-none');
+            
+            // فاکوس روی input
+            document.getElementById('otp-code').focus();
+            document.getElementById('otp-code').select();
+        }
+    } catch (error) {
+        console.error('Fetch Error:', error);
+        showMessage('<i class="bi bi-wifi-off me-2"></i> خطا در اتصال به سرور. لطفاً اتصال اینترنت خود را بررسی کنید.', 'danger');
+        
+        // فعال کردن مجدد دکمه
+        button.disabled = false;
+        button.style.opacity = '1';
+        buttonText.textContent = 'تایید حساب';
+        buttonSpinner.classList.add('d-none');
+    }
+});
+
+// ۵. افزودن کلید Enter برای submit
+document.getElementById('otp-code').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('verifyForm').dispatchEvent(new Event('submit'));
+    }
+});
+</script>
+{% endblock content %}

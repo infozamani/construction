@@ -1,0 +1,122 @@
+{% extends "main-template.html" %}
+{% load static %}
+
+{% block title %}Register | Construction Inc.{% endblock title %}
+
+{% block content %}
+<main class="main">
+  <section class="section py-5">
+    <div class="container" style="margin-top: 50px; margin-bottom: 50px;">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+          <div class="card shadow border-0">
+            <div class="card-header bg-dark text-white text-center py-4" style="background-color: #313943 !important;">
+              <h2 class="mb-0 text-white">Create Your Account</h2>
+              <p class="mb-0 opacity-75">Join our construction community</p>
+            </div>
+            <div class="card-body p-5">
+              <div id="alert-container" class="mb-4"></div>
+
+              <form id="register-form">
+                {% csrf_token %}
+                <div class="mb-4">
+                  <label for="email" class="form-label fw-bold">Email Address</label>
+                  <input type="email" class="form-control form-control-lg" id="email" placeholder="name@example.com" required>
+                </div>
+                
+                <div class="mb-4">
+                  <label for="password" class="form-label fw-bold">Password</label>
+                  <div class="position-relative">
+                    <input type="password" class="form-control form-control-lg" id="password" placeholder="Min 8 characters" required style="padding-right: 45px;">
+                    <i class="bi bi-eye position-absolute toggle-password" 
+                       style="right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #666; font-size: 1.2rem; z-index: 10;"></i>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="password_confirm" class="form-label fw-bold">Confirm Password</label>
+                  <div class="position-relative">
+                    <input type="password" class="form-control form-control-lg" id="password_confirm" placeholder="Repeat your password" required style="padding-right: 45px;">
+                    <i class="bi bi-eye position-absolute toggle-password" 
+                       style="right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #666; font-size: 1.2rem; z-index: 10;"></i>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold" style="background-color: #feb900; border: none;">
+                  REGISTER NOW
+                </button>
+              </form>
+
+              <div class="text-center mt-4">
+                <p class="mb-0">Already have an account? <a href="/api/auth/login-page/" class="fw-bold" style="color: #feb900;">Log in here</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ۱. منطق نمایش/مخفی‌سازی پسورد
+document.querySelectorAll('.toggle-password').forEach(icon => {
+    icon.addEventListener('click', function() {
+        const input = this.previousElementSibling;
+        if (input.type === "password") {
+            input.type = "text";
+            this.classList.replace('bi-eye', 'bi-eye-slash');
+        } else {
+            input.type = "password";
+            this.classList.replace('bi-eye-slash', 'bi-eye');
+        }
+    });
+});
+</script>
+
+<script>
+document.getElementById('register-form').addEventListener('submit', async function(event) {
+    event.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const password_confirm = document.getElementById('password_confirm').value;
+    const alertContainer = document.getElementById('alert-container');
+    const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+    if (password !== password_confirm) {
+        alertContainer.innerHTML = '<div class="alert alert-danger">Passwords do not match</div>';
+        return;
+    }
+
+    try {
+        const response = await fetch('/api/auth/register/', {  // مسیر اصلاح شده
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrftoken 
+            },
+            body: JSON.stringify({ email, password, password_confirm })
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+            // ذخیره ایمیل برای استفاده در صفحه verify
+            localStorage.setItem('pending_email', email);
+            alertContainer.innerHTML = '<div class="alert alert-success">Verification code sent! Check terminal for OTP.</div>';
+            
+            // هدایت به صفحه verify بعد از 2 ثانیه
+            setTimeout(() => {
+                window.location.href = '/api/auth/verify-page/';
+            }, 2000);
+        } else {
+            alertContainer.innerHTML = `<div class="alert alert-danger">${data.error || 'Registration error'}</div>`;
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alertContainer.innerHTML = '<div class="alert alert-danger">Connection error with server</div>';
+    }
+});
+</script>
+ 
+{% endblock content %}

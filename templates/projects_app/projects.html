@@ -1,0 +1,87 @@
+{% extends "main-template.html" %}
+{% load static %}
+
+{% block title %}Projects | Construction Inc.{% endblock title %}
+
+{% block content %}
+
+<main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">Projects</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li class="current">Projects</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects section">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="projects-grid">
+                {% if projects %}
+                    {% for project in projects %}
+                    <div class="project-item" data-aos="zoom-in" data-aos-delay="{% widthratio forloop.counter 1 100 %}">
+                        <div class="project-content">
+                            <div class="project-header">
+                                <span class="project-category">{{ project.category }}</span>
+                                <span class="project-status 
+                                    {% if project.status == 'Completed' %}completed
+                                    {% elif project.status == 'In Progress' %}in-progress
+                                    {% else %}planning{% endif %}">
+                                    {{ project.status }}
+                                </span>
+                            </div>
+                            <h3 class="project-title">{{ project.title }}</h3>
+                            <div class="project-details">
+                                <div class="project-info">
+                                    <p>{{ project.description|truncatewords:20 }}</p>
+                                    <div class="project-specs">
+                                        <span class="spec-item">
+                                            <i class="bi bi-building"></i>
+                                            {{ project.get_specs_floors|default:"N/A" }}
+                                        </span>
+                                        <span class="spec-item">
+                                            <i class="bi bi-calendar-check"></i>
+                                            {{ project.created_at|date:"Y" }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="project-location">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                    <span>{{ project.location }}</span>
+                                </div>
+                            </div>
+                            <a href="{% url 'projects:projects_details_with_id' pk=project.id %}" class="project-link">
+                                <span>View Project</span>
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="project-visual">
+                            {% if project.image %}
+                            <img src="{{ project.image.url }}" alt="{{ project.title }}" class="img-fluid">
+                            {% else %}
+                            <img src="{{ media_url }}img/construction/project-{{ forloop.counter|add:1 }}.webp" alt="{{ project.title }}" class="img-fluid">
+                            {% endif %}
+                            <div class="project-badge">
+                                <i class="bi bi-award"></i>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12">
+                        <p class="text-center">No projects available at the moment. Please add projects in admin panel.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+</main>
+{% endblock content %}

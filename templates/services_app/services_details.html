@@ -1,0 +1,262 @@
+{% extends "main-template.html" %}
+{% load static %}
+
+{% block title %}{{ service.name }} | Construction Inc.{% endblock title %}
+
+{% block content %}
+
+<main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">Service Details</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'services:services_list' %}">Services</a></li>
+                    <li class="current">{{ service.name }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Service Details Section -->
+    <section id="service-details" class="service-details section">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="row">
+                <!-- سایدبار سمت راست -->
+                <div class="col-lg-4 order-lg-2">
+                    <div class="service-sidebar" data-aos="fade-left" data-aos-delay="200">
+
+                        <!-- کارت نمای کلی سرویس -->
+                        <div class="service-overview-card">
+                            <div class="service-icon">
+                                <i class="bi {{ service.icon|default:'bi-building' }}"></i>
+                            </div>
+                            <h3>{{ service.name }}</h3>
+                            <p>{{ service.description|truncatewords:30 }}</p>
+                            <div class="service-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">{{ service.features|length }}+</span>
+                                    <span class="stat-label">Features</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">{{ service.projects_count|default:'100+' }}</span>
+                                    <span class="stat-label">Projects Completed</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">{{ service.experience_years|default:'25' }}</span>
+                                    <span class="stat-label">Years Experience</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- کارت اطلاعات سریع -->
+                        <div class="quick-info-card">
+                            <h4>Project Information</h4>
+                            <div class="info-grid">
+                                <div class="info-row">
+                                    <span class="label">Duration:</span>
+                                    <span class="value">{{ service.duration|default:'Varies by project' }}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="label">Investment:</span>
+                                    <span class="value">{{ service.investment|default:'Contact for quote' }}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="label">Permit Support:</span>
+                                    <span class="value">{{ service.permit_support|default:'Included' }}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="label">Warranty:</span>
+                                    <span class="value">{{ service.warranty|default:'10 years' }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- کارت اقدام به تماس -->
+                        <div class="contact-action-card">
+                            <h4>Ready to Start?</h4>
+                            <p class="contact-text">{{ service.cta_text|default:'Contact us for a free consultation and quote.' }}</p>
+                            <div class="contact-methods">
+                                <a href="tel:{{ site_phone|default:'+15551234567' }}" class="contact-btn">
+                                    <i class="bi bi-telephone-fill"></i>
+                                    <span>Call Now</span>
+                                </a>
+                                <a href="{% url 'home' %}#call-to-action" class="contact-btn">
+                                    <i class="bi bi-envelope-fill"></i>
+                                    <span>Email Us</span>
+                                </a>
+                            </div>
+                            <a href="{% url 'home' %}#call-to-action" class="btn btn-primary w-100 mt-3">Get Free Estimate</a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- محتوای اصلی سمت چپ -->
+                <div class="col-lg-8 order-lg-1">
+                    <div class="service-main-content">
+
+                        <!-- بخش Hero با تصویر -->
+                        <div class="hero-section" data-aos="zoom-in" data-aos-delay="150">
+                            {% if service.image %}
+                            <img src="{{ service.image.url }}" alt="{{ service.name }}" class="img-fluid">
+                            {% else %}
+                            <img src="{{ media_url }}img/construction/project-5.webp" alt="{{ service.name }}" class="img-fluid">
+                            {% endif %}
+                            <div class="hero-overlay">
+                                <div class="hero-badge">
+                                    <i class="bi bi-award"></i>
+                                    <span>Licensed &amp; Insured</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- بخش محتوای اصلی -->
+                        <div class="content-section" data-aos="fade-up" data-aos-delay="200">
+                            <h1>{{ service.name }}</h1>
+                            <div class="content-intro">
+                                <p>{{ service.full_description|default:service.description }}</p>
+                            </div>
+                        </div>
+
+                        <!-- بخش قابلیت‌ها (ویژگی‌ها) -->
+                        <div class="capabilities-grid" data-aos="fade-up" data-aos-delay="250">
+                            <h2>Our Capabilities</h2>
+                            <div class="row g-4">
+                                {% for feature in service.features %}
+                                <div class="col-md-6">
+                                    <div class="capability-card">
+                                        <div class="capability-icon">
+                                            <i class="bi bi-check-circle-fill"></i>
+                                        </div>
+                                        <h4>{{ feature }}</h4>
+                                        <p>Professional {{ feature|lower }} services with quality assurance and expertise.</p>
+                                    </div>
+                                </div>
+                                {% empty %}
+                                <div class="col-12">
+                                    <p>No features listed for this service.</p>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- بخش متدولوژی (مراحل کار) -->
+                        <div class="methodology-section" data-aos="fade-up" data-aos-delay="300">
+                            <h2>Our Methodology</h2>
+                            <div class="methodology-timeline">
+                                
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">
+                                        <span class="phase-number">1</span>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h4>Planning &amp; Design</h4>
+                                        <p>Initial consultation, site assessment, and comprehensive project planning to ensure all requirements are met.</p>
+                                        <ul class="phase-features">
+                                            <li>Site analysis and assessment</li>
+                                            <li>Architectural drawings</li>
+                                            <li>Permit acquisition</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">
+                                        <span class="phase-number">2</span>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h4>Foundation &amp; Structure</h4>
+                                        <p>Professional execution of structural work with strict adherence to safety standards and building codes.</p>
+                                        <ul class="phase-features">
+                                            <li>Site preparation and excavation</li>
+                                            <li>Foundation construction</li>
+                                            <li>Structural framework</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">
+                                        <span class="phase-number">3</span>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h4>Construction &amp; Installation</h4>
+                                        <p>Systematic construction process with regular quality checks and progress monitoring.</p>
+                                        <ul class="phase-features">
+                                            <li>Mechanical and electrical systems</li>
+                                            <li>Interior and exterior finishing</li>
+                                            <li>Quality control inspections</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">
+                                        <span class="phase-number">4</span>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h4>Completion &amp; Handover</h4>
+                                        <p>Final inspections, documentation, and project handover with client satisfaction guarantee.</p>
+                                        <ul class="phase-features">
+                                            <li>Final inspections and testing</li>
+                                            <li>Documentation and warranties</li>
+                                            <li>Project handover and training</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- بخش نمونه پروژه‌های مرتبط -->
+            <div class="portfolio-showcase mt-5" data-aos="fade-up" data-aos-delay="350">
+                <div class="showcase-header text-center">
+                    <h2>Recent {{ service.name }} Projects</h2>
+                    <p>Explore our portfolio of successfully completed {{ service.name|lower }} projects</p>
+                </div>
+                <div class="row g-4 mt-3">
+                    {% if related_projects %}
+                        {% for project in related_projects|slice:":3" %}
+                        <div class="col-lg-6">
+                            <div class="project-showcase-item">
+                                <div class="project-image">
+                                    {% if project.image %}
+                                    <img src="{{ project.image.url }}" alt="{{ project.title }}" class="img-fluid">
+                                    {% else %}
+                                    <img src="{{ media_url }}img/construction/project-6.webp" alt="{{ project.title }}" class="img-fluid">
+                                    {% endif %}
+                                    <div class="project-overlay">
+                                        <div class="project-info">
+                                            <h4>{{ project.title }}</h4>
+                                            <p>{{ project.description|truncatewords:15 }}</p>
+                                            <a href="{% url 'projects:projects_details_with_id' pk=project.id %}" class="view-btn">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="col-12 text-center">
+                            <p>More projects coming soon...</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+{% endblock content %}
