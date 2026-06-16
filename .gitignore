@@ -6,6 +6,6 @@ del_cash.py
 staticfiles
 .vscode/
 help.me
-construction_contact.rar
-construction02.rar
+construction.rar
+db.sqlite3
 **/__pycache__
