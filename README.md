@@ -2,8 +2,7 @@
 🏗️ Constructo - Construction Management Platform
 A comprehensive and professional platform for managing construction projects, services, team members, portfolios, and customer communication
 
-📌 About The Project<img width="1027" height="904" alt="12" src="https://github.com/user-attachments/assets/928af63d-67f8-473a-9ee9-d69a204ea2f0" />
-<img width="1027" height="904" alt="12" src="https://github.com/user-attachments/assets/c720973f-8178-4eae-9a10-65d2b1614dbb" />
+📌 About The Project 
 
 Constructo is a dynamic and complete website for the construction industry, built using the powerful Django framework. It is designed so that employers, contractors, and construction professionals can easily:
 
