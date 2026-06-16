@@ -4909,3 +4909,37 @@ section,
 .starter-section {
   /* Add your styles here */
 }
+/* آیکون ادمین */
+.admin-link {
+    display: inline-block;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.admin-link i {
+    font-size: 1.2rem;
+    color: #ffc107;
+    transition: all 0.3s ease;
+}
+
+.admin-link:hover i {
+    transform: rotate(90deg);
+    color: #ff9800;
+}
+
+.admin-link::after {
+    content: "Admin";
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    color: #ffc107;
+    opacity: 0;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.admin-link:hover::after {
+    opacity: 1;
+}

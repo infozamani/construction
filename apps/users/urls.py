@@ -16,7 +16,7 @@ urlpatterns = [
     path('logout/', LogoutView.as_view(), name='api-logout'),
     
     # ============ HTML Pages ============
-    path('contact/', ContactPageView.as_view(), name='contact-page'),  # صفحه HTML تماس
+    path('contact/', ContactPageView.as_view(), name='contact-page'), 
     path('register-page/', TemplateView.as_view(template_name='auth/register.html'), name='register-page'),
     path('verify-page/', TemplateView.as_view(template_name='auth/verify.html'), name='verify-page'),
     path('login-page/', TemplateView.as_view(template_name='auth/login.html'), name='login-page'),

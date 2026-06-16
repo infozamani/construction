@@ -16,7 +16,7 @@ def team_list(request):
         'all_members': TeamMember.objects.filter(is_active=True).order_by('order'),
         'media_url': settings.MEDIA_URL,
     }
-    return render(request, 'teams/team.html', context)
+    return render(request, 'team_app/team.html', context)
 
 
 # def team_member_detail(request, pk):

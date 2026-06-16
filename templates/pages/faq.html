@@ -1,0 +1,314 @@
+{% extends "main-template.html" %}
+{% load static %}
+
+{% block title %}Frequently Asked Questions | Construction Inc.{% endblock title %}
+
+{% block content %}
+
+<main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">Frequently Asked Questions</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li class="current">FAQ</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-page section">
+        <div class="container" data-aos="fade-up">
+
+            <!-- Header -->
+            <div class="faq-header text-center" data-aos="fade-up">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to the most common questions about our construction services</p>
+            </div>
+
+            <!-- Categories -->
+            {% if categories %}
+            <div class="faq-categories text-center mb-4" data-aos="fade-up" data-aos-delay="100">
+                <button class="btn btn-outline-primary active" data-filter="all">All Questions</button>
+                {% for category in categories %}
+                    {% if category %}
+                    <button class="btn btn-outline-primary" data-filter="{{ category|slugify }}">{{ category }}</button>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Open/Close All Buttons -->
+            <div class="faq-controls text-center mb-4" data-aos="fade-up" data-aos-delay="150">
+                <button class="btn btn-success me-2" onclick="openAllFaqs()">
+                    <i class="bi bi-plus-circle"></i> Open All
+                </button>
+                <button class="btn btn-secondary" onclick="closeAllFaqs()">
+                    <i class="bi bi-dash-circle"></i> Close All
+                </button>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="faq-list" data-aos="fade-up" data-aos-delay="200">
+                {% if faqs %}
+                    <div class="accordion" id="faqAccordion">
+                        {% for faq in faqs %}
+                            {% if faq.is_active %}
+                            <div class="accordion-item" data-category="{{ faq.category|default:'General'|slugify }}">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" 
+                                            type="button" 
+                                            data-bs-toggle="collapse" 
+                                            data-bs-target="#faq{{ faq.id }}"
+                                            aria-expanded="false">
+                                        <span class="question-number">Q{{ forloop.counter }}.</span>
+                                        {{ faq.question }}
+                                        {% if faq.category %}
+                                        <span class="badge bg-primary ms-3">{{ faq.category }}</span>
+                                        {% endif %}
+                                    </button>
+                                </h2>
+                                <div id="faq{{ faq.id }}" 
+                                     class="accordion-collapse collapse" 
+                                     data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        <i class="bi bi-arrow-right-circle me-2"></i>
+                                        {{ faq.answer|safe }}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-info text-center">
+                        <i class="bi bi-info-circle"></i>
+                        <p>No FAQs available at the moment. Please check back later.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Still Have Questions -->
+            <div class="still-have-questions mt-5 text-center" data-aos="fade-up" data-aos-delay="300">
+                <div class="questions-box">
+                    <div class="questions-icon">
+                        <i class="bi bi-chat-dots"></i>
+                    </div>
+                    <h3>Still Have Questions?</h3>
+                    <p>If you couldn't find the answer to your question, feel free to contact us directly.</p>
+                    <div class="questions-buttons">
+                        <a href="{% url 'home' %}#call-to-action" class="btn btn-primary">
+                            <i class="bi bi-envelope"></i>
+                            Contact Us
+                        </a>
+                        <a href="tel:+15551234567" class="btn btn-outline-primary ms-2">
+                            <i class="bi bi-telephone"></i>
+                            Call Now
+                        </a>
+                    </div>
+                    <p class="mt-3 text-muted">
+                        <small>Response time: Usually within 24 hours</small>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<style>
+    .faq-header h2 {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+    .faq-header p {
+        color: #6c757d;
+        font-size: 1.1rem;
+    }
+    .faq-categories .btn {
+        margin: 0.3rem;
+        border-radius: 50px;
+        padding: 0.5rem 1.5rem;
+        transition: all 0.3s;
+    }
+    .faq-categories .btn.active {
+        background: #0d6efd;
+        color: white;
+        border-color: #0d6efd;
+    }
+    .faq-categories .btn:hover:not(.active) {
+        background: #e7f1ff;
+        border-color: #0d6efd;
+    }
+    .faq-controls .btn {
+        border-radius: 50px;
+        padding: 0.5rem 1.5rem;
+    }
+    .faq-list .accordion-item {
+        border: none;
+        margin-bottom: 1rem;
+        border-radius: 0.5rem !important;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        border: 1px solid #e9ecef;
+    }
+    .faq-list .accordion-item:last-child {
+        margin-bottom: 0;
+    }
+    .faq-list .accordion-button {
+        padding: 1.25rem 1.5rem;
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: #2c3e50;
+        background: white;
+        border-radius: 0.5rem !important;
+        box-shadow: none !important;
+    }
+    .faq-list .accordion-button:not(.collapsed) {
+        background: #f8f9fa;
+        color: #0d6efd;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+    }
+    .faq-list .accordion-button .question-number {
+        color: #0d6efd;
+        font-weight: bold;
+        margin-right: 0.75rem;
+        min-width: 2.5rem;
+    }
+    .faq-list .accordion-button .badge {
+        font-weight: normal;
+        font-size: 0.75rem;
+    }
+    .faq-list .accordion-button::after {
+        margin-left: auto;
+    }
+    .faq-list .accordion-body {
+        padding: 1.5rem;
+        background: #f8f9fa;
+        border-bottom-left-radius: 0.5rem;
+        border-bottom-right-radius: 0.5rem;
+        color: #495057;
+        line-height: 1.8;
+    }
+    .faq-list .accordion-body i {
+        color: #0d6efd;
+    }
+    .faq-list .accordion-body ul, 
+    .faq-list .accordion-body ol {
+        padding-left: 1.5rem;
+        margin-top: 0.5rem;
+    }
+    .faq-list .accordion-body ul li, 
+    .faq-list .accordion-body ol li {
+        margin-bottom: 0.3rem;
+    }
+    .still-have-questions .questions-box {
+        background: #f8f9fa;
+        padding: 3rem 2rem;
+        border-radius: 1rem;
+        border: 2px dashed #dee2e6;
+    }
+    .still-have-questions .questions-icon {
+        font-size: 3rem;
+        color: #0d6efd;
+        margin-bottom: 1rem;
+    }
+    .still-have-questions .questions-box h3 {
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+    .still-have-questions .questions-box p {
+        color: #6c757d;
+        margin-bottom: 1.5rem;
+    }
+    .still-have-questions .questions-buttons .btn {
+        padding: 0.6rem 2rem;
+    }
+    @media (max-width: 768px) {
+        .faq-header h2 {
+            font-size: 2rem;
+        }
+        .faq-list .accordion-button {
+            font-size: 0.95rem;
+            padding: 1rem;
+        }
+        .faq-list .accordion-button .badge {
+            display: none;
+        }
+        .faq-categories .btn {
+            padding: 0.3rem 1rem;
+            font-size: 0.9rem;
+        }
+        .still-have-questions .questions-box {
+            padding: 2rem 1rem;
+        }
+        .still-have-questions .questions-buttons .btn {
+            display: block;
+            width: 100%;
+            margin: 0.5rem 0 !important;
+        }
+        .still-have-questions .questions-buttons .btn.ms-2 {
+            margin-left: 0 !important;
+        }
+    }
+</style>
+
+<script>
+    // Open All FAQs
+    function openAllFaqs() {
+        document.querySelectorAll('.accordion-collapse').forEach(el => {
+            el.classList.add('show');
+        });
+        document.querySelectorAll('.accordion-button').forEach(el => {
+            el.classList.remove('collapsed');
+            el.setAttribute('aria-expanded', 'true');
+        });
+    }
+    
+    // Close All FAQs
+    function closeAllFaqs() {
+        document.querySelectorAll('.accordion-collapse').forEach(el => {
+            el.classList.remove('show');
+        });
+        document.querySelectorAll('.accordion-button').forEach(el => {
+            el.classList.add('collapsed');
+            el.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    // Filter by category
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterButtons = document.querySelectorAll('.faq-categories .btn');
+        const faqItems = document.querySelectorAll('.accordion-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                
+                faqItems.forEach(item => {
+                    const itemCategory = item.dataset.category || 'general';
+                    if (filter === 'all' || itemCategory === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                // Close all FAQs when filtering
+                closeAllFaqs();
+            });
+        });
+    });
+</script>
+
+{% endblock content %}

@@ -1,0 +1,672 @@
+/* ========================================
+   تم ادمین — پالت آبی مدرن + زمینه روشن و خوانا
+   ======================================== */
+
+/* ========================================
+   GLOBAL - پس‌زمینه روشن برای خوانایی عالی
+   ======================================== */
+body {
+    background: linear-gradient(180deg, #f0f8ff 0%, #e6f7ff 100%) !important;
+    color: #0b3550 !important;
+}
+
+/* ========================================
+   1. HEADER - نوار بالایی (درخشان‌تر)
+   ======================================== */
+#header {
+    background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%) !important;
+    border-bottom: 4px solid #0288d1 !important;
+    box-shadow: 0 6px 30px rgba(2, 136, 209, 0.22) !important;
+    padding: 12px 25px !important;
+    height: auto !important;
+}
+
+#header h1,
+#header h1 a {
+    color: #ffffff !important;
+    text-shadow: 2px 2px 10px rgba(2, 6, 23, 0.35) !important;
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+}
+
+#header a:link,
+#header a:visited {
+    color: #e3f2fd !important;
+}
+
+#branding h1 a:hover {
+    color: #b3e5fc !important;
+    transform: scale(1.02);
+}
+
+/* ========================================
+   2. USER TOOLS
+   ======================================== */
+#user-tools {
+    color: rgba(255,255,255,0.95) !important;
+    font-size: 0.95rem !important;
+}
+
+#user-tools a {
+    color: #01579b !important;
+    background: rgba(255,255,255,0.14) !important;
+    padding: 6px 18px !important;
+    border-radius: 25px !important;
+    transition: all 0.28s ease !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    border: 1px solid rgba(255,255,255,0.10) !important;
+}
+
+#user-tools a:hover {
+    background: rgba(255,255,255,0.28) !important;
+    transform: translateY(-2px) scale(1.04) !important;
+    box-shadow: 0 6px 18px rgba(2, 119, 189, 0.18) !important;
+    color: #e3f2fd !important;
+}
+
+/* ========================================
+   3. SIDEBAR — پس‌زمینه کاملاً روشن و سفید
+   ======================================== */
+#nav-sidebar {
+    background: #ffffff !important;  /* تغییر به سفید کامل */
+    border-right: 3px solid #b3e5fc !important;
+    padding: 10px 0 !important;
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.05) !important;
+}
+
+#nav-sidebar .module {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 5px 0 !important;
+    margin: 0 !important;
+}
+
+#nav-sidebar .module h2 {
+    background: linear-gradient(135deg, #0288d1, #1976d2) !important;
+    color: #fff !important;
+    border-radius: 10px !important;
+    padding: 12px 18px !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    margin: 8px 12px 12px 12px !important;
+    box-shadow: 0 6px 18px rgba(3, 169, 244, 0.14) !important;
+    letter-spacing: 0.4px !important;
+}
+
+#nav-sidebar .module a {
+    color: #0b3550 !important;
+    transition: all 0.3s ease !important;
+    padding: 10px 20px !important;
+    border-radius: 8px !important;
+    display: block !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    margin: 2px 10px !important;
+    background: transparent !important;  /* مهم: حذف پس‌زمینه تیره */
+}
+
+#nav-sidebar .module a:hover {
+    color: #0d47a1 !important;
+    background: rgba(2, 119, 189, 0.08) !important;
+    padding-left: 28px !important;
+    transform: translateX(3px);
+}
+
+#nav-sidebar .module a.current {
+    background: linear-gradient(135deg, rgba(2, 119, 189, 0.12), rgba(25, 118, 210, 0.12)) !important;
+    color: #01579b !important;
+    font-weight: 700 !important;
+    border-left: 4px solid #0288d1 !important;
+}
+
+/* ========================================
+   4. CONTENT
+   ======================================== */
+#content {
+    background: transparent !important;
+}
+
+.module {
+    background: #ffffff !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px rgba(3, 169, 244, 0.06) !important;
+    border: 1px solid #e1f5fe !important;
+    padding: 25px !important;
+    margin-bottom: 25px !important;
+    transition: all 0.28s ease !important;
+}
+
+.module:hover {
+    box-shadow: 0 14px 40px rgba(3, 169, 244, 0.10) !important;
+    transform: translateY(-3px);
+}
+
+.module h2 {
+    background: linear-gradient(135deg, #0288d1, #1976d2) !important;
+    color: #fff !important;
+    border-radius: 12px 12px 0 0 !important;
+    padding: 15px 22px !important;
+    margin: -25px -25px 20px -25px !important;
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* ========================================
+   5. TABLES — متن تیره و لینک قابل‌خواندن
+   ======================================== */
+#result_list {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 25px rgba(2, 119, 189, 0.04) !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+}
+
+#result_list thead th {
+    background: linear-gradient(135deg, #0288d1, #1976d2) !important;
+    color: #fff !important;
+    padding: 14px 18px !important;
+    border: none !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+#result_list thead th a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+#result_list thead th a:hover {
+    color: #b3e5fc !important;
+}
+
+#result_list tbody tr {
+    transition: all 0.25s ease !important;
+}
+
+#result_list tbody tr:nth-child(even) {
+    background: #f1f8ff !important;
+}
+
+#result_list tbody tr:nth-child(odd) {
+    background: #ffffff !important;
+}
+
+#result_list tbody tr:hover {
+    background: #e8f6ff !important;
+    transform: scale(1.002);
+    box-shadow: 0 2px 12px rgba(3, 169, 244, 0.06);
+}
+
+#result_list tbody td {
+    padding: 12px 18px !important;
+    border-bottom: 1px solid #e1f5fe !important;
+    color: #0b3550 !important;
+    font-size: 0.96rem !important;
+    vertical-align: middle !important;
+}
+
+#result_list tbody td a {
+    color: #0d47a1 !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+#result_list tbody td a:hover {
+    color: #01579b !important;
+    text-decoration: underline !important;
+}
+
+/* ========================================
+   6. BUTTONS — درخشان‌تر و با سایهٔ بیشتر
+   ======================================== */
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input {
+    background: linear-gradient(135deg, #0288d1, #1976d2) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 10px 25px !important;
+    transition: all 0.28s ease !important;
+    box-shadow: 0 6px 22px rgba(2, 119, 189, 0.24) !important;
+    cursor: pointer !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    letter-spacing: 0.4px !important;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.submit-row input:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 36px rgba(2, 119, 189, 0.32) !important;
+    background: linear-gradient(135deg, #0165a8, #0d47a1) !important;
+}
+
+.button.default,
+input[type="submit"].default {
+    background: linear-gradient(135deg, #00796b, #009688) !important;
+    box-shadow: 0 6px 18px rgba(0, 150, 136, 0.18) !important;
+}
+
+.button.default:hover,
+input[type="submit"].default:hover {
+    background: linear-gradient(135deg, #00695c, #00897b) !important;
+    box-shadow: 0 10px 30px rgba(0, 137, 123, 0.28) !important;
+}
+
+.deletelink {
+    background: linear-gradient(135deg, #7882cb, #8ab6da) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: 5px 15px !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    transition: all 0.28s ease !important;
+}
+
+.deletelink:hover {
+    background: linear-gradient(135deg, #c62828, #b71c1c) !important;
+    transform: scale(1.05);
+}
+
+/* ========================================
+   7. FORMS
+   ======================================== */
+.form-row {
+    border-bottom: 1px solid #e1f5fe !important;
+    padding: 15px 0 !important;
+}
+
+.form-row label {
+    color: #0b3550 !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+}
+
+.form-row .field-box {
+    background: #f1faff !important;
+    border-radius: 10px !important;
+    padding: 12px !important;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+input[type="date"],
+textarea,
+select {
+    border: 2px solid #e1f5fe !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+    transition: all 0.25s ease !important;
+    background: #ffffff !important;
+    color: #0b3550 !important;
+    font-size: 0.95rem !important;
+    width: 100% !important;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus,
+input[type="date"]:focus,
+textarea:focus,
+select:focus {
+    border-color: #0288d1 !important;
+    box-shadow: 0 0 22px rgba(2, 119, 189, 0.10) !important;
+    outline: none !important;
+    background: #f7fdff !important;
+}
+
+/* ========================================
+   8. BREADCRUMBS
+   ======================================== */
+.breadcrumbs {
+    background: linear-gradient(135deg, #0288d1, #1976d2) !important;
+    color: #fff !important;
+    padding: 10px 20px !important;
+    border-radius: 12px !important;
+    margin-bottom: 25px !important;
+    font-size: 0.95rem !important;
+    box-shadow: 0 6px 20px rgba(3, 169, 244, 0.10) !important;
+}
+
+.breadcrumbs a {
+    color: #b3e5fc !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+.breadcrumbs a:hover {
+    color: #e3f2fd !important;
+    text-decoration: underline !important;
+}
+
+/* ========================================
+   9. PAGINATION
+   ======================================== */
+.paginator {
+    background: #e8f6ff !important;
+    border-radius: 12px !important;
+    padding: 12px 20px !important;
+    border: 1px solid #b3e5fc !important;
+    font-size: 0.95rem !important;
+    margin-top: 15px !important;
+}
+
+.paginator a {
+    background: linear-gradient(135deg, #0288d1, #1976d2) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: 6px 15px !important;
+    transition: all 0.28s ease !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+}
+
+.paginator a:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 18px rgba(2, 119, 189, 0.22);
+}
+
+.paginator .this-page {
+    background: #b3e5fc !important;
+    color: #013a63 !important;
+    border-radius: 8px !important;
+    padding: 6px 15px !important;
+    font-weight: 800 !important;
+    font-size: 1.05rem !important;
+}
+
+/* ========================================
+   10. MESSAGES
+   ======================================== */
+.success,
+.messagelist .success {
+    background: linear-gradient(135deg, #e8f5e9, #d0efda) !important;
+    border: 2px solid #43a047 !important;
+    border-radius: 12px !important;
+    padding: 18px 22px !important;
+    color: #1b5e20 !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+}
+
+.error,
+.errornote,
+.messagelist .error {
+    background: linear-gradient(135deg, #ffebee, #ffecec) !important;
+    border: 2px solid #e53935 !important;
+    border-radius: 12px !important;
+    padding: 18px 22px !important;
+    color: #b71c1c !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+}
+
+.warning,
+.messagelist .warning {
+    background: linear-gradient(135deg, #fff8e1, #fff3e0) !important;
+    border: 2px solid #ffa000 !important;
+    border-radius: 12px !important;
+    padding: 18px 22px !important;
+    color: #8a6d00 !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+}
+
+/* ========================================
+   11. FOOTER
+   ======================================== */
+#footer {
+    background: linear-gradient(135deg, #0d47a1, #1976d2) !important;
+    color: #fff !important;
+    border-top: 4px solid #0288d1 !important;
+    padding: 18px 0 !important;
+    margin-top: 30px !important;
+    font-size: 0.95rem !important;
+}
+
+#footer a {
+    color: #b3e5fc !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+#footer a:hover {
+    color: #e3f2fd !important;
+    text-decoration: underline !important;
+}
+
+/* ========================================
+   12. FILTERS
+   ======================================== */
+#changelist-filter {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    border: 1px solid #b3e5fc !important;
+    padding: 15px !important;
+}
+
+#changelist-filter h2 {
+    background: linear-gradient(135deg, #0288d1, #1976d2) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: 10px 15px !important;
+    font-size: 1rem !important;
+}
+
+#changelist-filter a {
+    color: #0b3550 !important;
+    font-weight: 600 !important;
+    padding: 5px 10px !important;
+    border-radius: 6px !important;
+    transition: all 0.28s ease !important;
+}
+
+#changelist-filter a:hover {
+    background: rgba(2, 119, 189, 0.08) !important;
+    color: #0288d1 !important;
+}
+
+#changelist-filter .selected {
+    color: #0288d1 !important;
+    font-weight: 700 !important;
+}
+
+/* ========================================
+   13. SCROLL BAR
+   ======================================== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e1f5fe;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #0288d1, #1976d2);
+    border-radius: 10px;
+    border: 2px solid #e1f5fe;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #0165a8, #0d47a1);
+}
+
+/* ========================================
+   14. INLINE
+   ======================================== */
+.inline-related h3 {
+    background: linear-gradient(135deg, #0288d1, #1976d2) !important;
+    color: #fff !important;
+    padding: 10px 18px !important;
+    border-radius: 10px !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+}
+
+.inline-related .module {
+    border: 1px solid #e1f5fe !important;
+    border-radius: 12px !important;
+}
+
+/* ========================================
+   15. RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+    #header {
+        padding: 10px 15px !important;
+        flex-direction: column !important;
+    }
+    
+    #branding h1 {
+        font-size: 1.2rem !important;
+    }
+    
+    #user-tools {
+        font-size: 0.8rem !important;
+        margin-top: 5px !important;
+    }
+    
+    #user-tools a {
+        padding: 3px 12px !important;
+        font-size: 0.75rem !important;
+    }
+    
+    .module {
+        padding: 15px !important;
+    }
+    
+    #result_list {
+        font-size: 0.8rem !important;
+    }
+    
+    #result_list thead th,
+    #result_list tbody td {
+        padding: 6px 10px !important;
+    }
+    
+    #nav-sidebar {
+        width: 100% !important;
+    }
+}
+
+/* ========================================
+   16. TABBED
+   ======================================== */
+.tabular .module {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+/* ========================================
+   17. SEARCH
+   ======================================== */
+#toolbar form input[type="submit"] {
+    background: linear-gradient(135deg, #0288d1, #1976d2) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    border: none !important;
+    padding: 8px 20px !important;
+    font-weight: 700 !important;
+}
+
+#toolbar form input[type="text"] {
+    border: 2px solid #e1f5fe !important;
+    border-radius: 8px !important;
+    padding: 8px 14px !important;
+}
+
+/* ========================================
+   18. LINKS — آبیِ تیره برای خوانایی بالا
+   ======================================== */
+a {
+    color: #d5e0f0 !important;
+    transition: all 0.28s ease !important;
+}
+
+a:hover {
+    color: #0288d1 !important;
+}
+
+/* ========================================
+   19. CHANGE LIST
+   ======================================== */
+.change-list .module {
+    border-radius: 16px !important;
+}
+
+/* ========================================
+   20. ADMIN ACTIONS
+   ======================================== */
+.actions .button {
+    background: linear-gradient(135deg, #0288d1, #1976d2) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    border: none !important;
+    padding: 6px 18px !important;
+    font-weight: 700 !important;
+}
+
+.actions .button:hover {
+    background: linear-gradient(135deg, #0165a8, #0d47a1) !important;
+}
+
+/* ========================================
+   21. SIDEBAR - حذف کامل پس‌زمینه مشکی
+   ======================================== */
+/* این بخش برای اطمینان از سفید بودن سایدبار است */
+#nav-sidebar * {
+    background-color: transparent !important;
+}
+
+#nav-sidebar .module h2 {
+    background: linear-gradient(135deg, #0288d1, #1976d2) !important;
+}
+
+#nav-sidebar .module a {
+    background-color: transparent !important;
+}
+
+#nav-sidebar .module a.current {
+    background: rgba(200, 219, 230, 0.12) !important;
+}
+
+/* ========================================
+   22. BACKGROUND - حذف هرگونه پس‌زمینه تیره
+   ======================================== */
+.dark-background,
+.dark-bg,
+[class*="dark"] {
+    background: #ffffff !important;
+}
+
+/* ========================================
+   23. DASHBOARD - داشبورد
+   ======================================== */
+.dashboard .module table th {
+    background: linear-gradient(135deg, #0288d1, #1976d2) !important;
+    color: #fff !important;
+}
+
+.dashboard .module table td a {
+    color: #0d47a1 !important;
+    font-weight: 600 !important;
+}

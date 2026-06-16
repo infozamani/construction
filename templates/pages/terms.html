@@ -1,0 +1,106 @@
+{% extends "main-template.html" %}
+{% load static %}
+
+{% block title %}{% if page.meta_title %}{{ page.meta_title }}{% else %}{{ page.title }} | Construction Inc.{% endif %}{% endblock title %}
+
+{% block meta_description %}{% if page.meta_description %}{{ page.meta_description }}{% endif %}{% endblock %}
+
+{% block content %}
+
+<main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">{{ page.title }}</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li class="current">{{ page.title }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Terms Of Service Section -->
+    <section id="terms-of-service" class="terms-of-service section">
+        <div class="container" data-aos="fade-up">
+            
+            <!-- Page Header -->
+            <div class="tos-header text-center" data-aos="fade-up">
+                {% if page.effective_date %}
+                <span class="last-updated">Effective Date: {{ page.effective_date|date:"F d, Y" }}</span>
+                {% endif %}
+                {% if page.subtitle %}
+                <p>{{ page.subtitle }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Content -->
+            <div class="tos-content" data-aos="fade-up" data-aos-delay="200">
+                {{ page.content|safe }}
+                
+                <!-- Sections (اگر بخش‌هایی وجود داشته باشد) -->
+                {% if page.sections.all %}
+                    {% for section in page.sections.all %}
+                        {% if section.is_active %}
+                        <div id="section-{{ section.id }}" class="content-section">
+                            <h3>{{ section.title }}</h3>
+                            {{ section.content|safe }}
+                            {% if section.icon %}
+                            <div class="info-box">
+                                <i class="bi {{ section.icon }}"></i>
+                                <p>{{ section.content|truncatewords:20 }}</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <!-- FAQ Section (اگر FAQ مرتبط داشته باشد) -->
+            {% if page.faqs.all %}
+            <div class="faq-section mt-5" data-aos="fade-up" data-aos-delay="300">
+                <h3>Frequently Asked Questions</h3>
+                <div class="accordion" id="faqAccordion">
+                    {% for faq in page.faqs.all %}
+                        {% if faq.is_active %}
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ faq.id }}">
+                                    {{ faq.question }}
+                                </button>
+                            </h2>
+                            <div id="faq{{ faq.id }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    {{ faq.answer|safe }}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Contact Section -->
+            <div class="tos-contact mt-5" data-aos="fade-up" data-aos-delay="400">
+                <div class="contact-box">
+                    <div class="contact-icon">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+                    <div class="contact-content">
+                        <h4>Questions About {{ page.title }}?</h4>
+                        <p>If you have any questions about these terms, please contact us.</p>
+                        <a href="mailto:{{ company_info.email|default:'info@example.com' }}" class="contact-link">Contact Support</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+{% endblock content %}

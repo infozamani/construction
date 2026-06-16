@@ -1,0 +1,81 @@
+{% extends "main-template.html" %}
+{% load static %}
+
+{% block title %}{% if page.meta_title %}{{ page.meta_title }}{% else %}{{ page.title }} | Construction Inc.{% endif %}{% endblock title %}
+
+{% block meta_description %}{% if page.meta_description %}{{ page.meta_description }}{% endif %}{% endblock %}
+
+{% block content %}
+
+<main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">{{ page.title }}</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li class="current">{{ page.title }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Privacy Section -->
+    <section id="privacy" class="privacy section">
+        <div class="container" data-aos="fade-up">
+            
+            <!-- Header -->
+            <div class="privacy-header" data-aos="fade-up">
+                <div class="header-content">
+                    {% if page.effective_date %}
+                    <div class="last-updated">Effective Date: {{ page.effective_date|date:"F d, Y" }}</div>
+                    {% endif %}
+                    <h1>{{ page.title }}</h1>
+                    {% if page.subtitle %}
+                    <p class="intro-text">{{ page.subtitle }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="privacy-content" data-aos="fade-up">
+                {{ page.content|safe }}
+                
+                <!-- Sections -->
+                {% if page.sections.all %}
+                    {% for section in page.sections.all %}
+                        {% if section.is_active %}
+                        <div class="content-section">
+                            <h2>{{ section.title }}</h2>
+                            {{ section.content|safe }}
+                            
+                            {% if section.icon %}
+                            <div class="highlight-box">
+                                <i class="bi {{ section.icon }}"></i>
+                                <p>{{ section.content|truncatewords:30 }}</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <!-- Contact Section -->
+            <div class="privacy-contact mt-5" data-aos="fade-up">
+                <h2>Contact Us</h2>
+                <p>If you have any questions about this Privacy Policy or our practices, please contact us:</p>
+                <div class="contact-details">
+                    <p><strong>Email:</strong> {{ company_info.email|default:'privacy@example.com' }}</p>
+                    <p><strong>Address:</strong> {{ company_info.address|default:'123 Privacy Street, Security City, 12345' }}</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+{% endblock content %}

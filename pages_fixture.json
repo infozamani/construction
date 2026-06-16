@@ -1,0 +1,18 @@
+{
+  "model": "pages.page",
+  "pk": 3,
+  "fields": {
+    "page_type": "custom",
+    "title": "Our Mission & Vision",
+    "slug": "mission-vision",
+    "content": "<h2>Our Mission</h2><p>To deliver exceptional construction services that exceed client expectations while maintaining the highest standards of quality, safety, and sustainability.</p><h2>Our Vision</h2><p>To be the most trusted and innovative construction company, transforming skylines and communities through excellence in building.</p><h2>Our Values</h2><ul><li><strong>Integrity:</strong> We conduct business with honesty and transparency.</li><li><strong>Quality:</strong> We never compromise on the quality of our work.</li><li><strong>Safety:</strong> We prioritize the safety of our team and clients.</li><li><strong>Innovation:</strong> We embrace new technologies and methods.</li></ul>",
+    "subtitle": "Building a better future through construction excellence",
+    "meta_title": "Mission & Vision - Construction Inc.",
+    "meta_description": "Learn about our mission, vision, and core values in construction.",
+    "meta_keywords": "mission, vision, values, construction",
+    "effective_date": "2025-02-27",
+    "is_active": true,
+    "show_in_footer": false,
+    "order": 3
+  }
+}

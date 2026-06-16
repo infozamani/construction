@@ -5,11 +5,13 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('apps.main.urls')),   
-    path('api/auth/', include('apps.users.urls')),    
-    path('projects/', include('apps.projects.urls')),  
+    path('', include('apps.main.urls')),
+    path('api/auth/', include('apps.users.urls')),
+    path('projects/', include('apps.projects.urls')),
     path('services/', include('apps.services.urls')),
-    path('team/', include('apps.teams.urls')),  
+    path('team/', include('apps.teams.urls')),
+    path('about/', include('apps.about.urls')),  
+     path('', include('apps.pages.urls')), 
 ]
 
 if settings.DEBUG:

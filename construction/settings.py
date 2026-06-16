@@ -11,6 +11,7 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-dev-key-please
 
 DEBUG = True
 
+ADMIN_MEDIA_PREFIX = '/static/admin/'
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 INSTALLED_APPS = [
@@ -30,6 +31,8 @@ INSTALLED_APPS = [
     'apps.projects.apps.ProjectsConfig',
     'apps.services.apps.ServicesConfig',
     'apps.teams.apps.TeamsConfig',
+    'apps.about.apps.AboutConfig',
+    'apps.pages.apps.PagesConfig',
 ]
 
 MIDDLEWARE = [

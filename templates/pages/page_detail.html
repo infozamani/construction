@@ -1,0 +1,305 @@
+{% extends "main-template.html" %}
+{% load static %}
+
+{% block title %}{% if page.meta_title %}{{ page.meta_title }}{% else %}{{ page.title }} | Construction Inc.{% endif %}{% endblock title %}
+
+{% block meta_description %}{% if page.meta_description %}{{ page.meta_description }}{% endif %}{% endblock %}
+
+{% block content %}
+
+<main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">{{ page.title }}</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li class="current">{{ page.title }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Page Content Section -->
+    <section id="page-content" class="page-content section">
+        <div class="container" data-aos="fade-up">
+            
+            <!-- Header -->
+            <div class="page-header text-center" data-aos="fade-up">
+                {% if page.subtitle %}
+                <p class="page-subtitle">{{ page.subtitle }}</p>
+                {% endif %}
+                {% if page.effective_date %}
+                <span class="last-updated">Last Updated: {{ page.effective_date|date:"F d, Y" }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Main Content -->
+            <div class="page-content-body" data-aos="fade-up" data-aos-delay="200">
+                {{ page.content|safe }}
+                
+                <!-- بخش‌های صفحه (اگر وجود داشته باشد) -->
+                {% if page.sections.all %}
+                    {% for section in page.sections.all %}
+                        {% if section.is_active %}
+                        <div id="section-{{ section.id }}" class="content-section mt-5">
+                            <h2>{{ section.title }}</h2>
+                            {{ section.content|safe }}
+                            
+                            {% if section.icon %}
+                            <div class="feature-box">
+                                <i class="bi {{ section.icon }}"></i>
+                                <div class="feature-content">
+                                    <h4>{{ section.title }}</h4>
+                                    <p>{{ section.content|truncatewords:30 }}</p>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <!-- FAQ Section (اگر FAQ مرتبط داشته باشد) -->
+            {% if page.faqs.all %}
+            <div class="faq-section mt-5 pt-5" data-aos="fade-up" data-aos-delay="300">
+                <div class="section-header text-center">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Find answers to common questions about {{ page.title }}</p>
+                </div>
+                
+                <div class="accordion mt-4" id="faqAccordion">
+                    {% for faq in page.faqs.all %}
+                        {% if faq.is_active %}
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" 
+                                        type="button" 
+                                        data-bs-toggle="collapse" 
+                                        data-bs-target="#faq{{ faq.id }}">
+                                    <i class="bi bi-question-circle me-2"></i>
+                                    {{ faq.question }}
+                                </button>
+                            </h2>
+                            <div id="faq{{ faq.id }}" 
+                                 class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" 
+                                 data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <i class="bi bi-answer me-2"></i>
+                                    {{ faq.answer|safe }}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Call to Action -->
+            <div class="page-cta mt-5 text-center" data-aos="fade-up" data-aos-delay="400">
+                <div class="cta-box">
+                    <h3>Need More Information?</h3>
+                    <p>Contact us if you have any questions about {{ page.title|lower }}.</p>
+                    <a href="{% url 'home' %}#call-to-action" class="btn btn-primary">
+                        <i class="bi bi-envelope"></i>
+                        Contact Us
+                    </a>
+                    <a href="tel:{{ company_info.phone|default:'+15551234567' }}" class="btn btn-outline-primary ms-2">
+                        <i class="bi bi-telephone"></i>
+                        Call Now
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<style>
+    .page-content-body {
+        line-height: 1.8;
+    }
+    .page-content-body h2, .page-content-body h3 {
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        color: #2c3e50;
+    }
+    .page-content-body h3 {
+        font-size: 1.5rem;
+    }
+    .page-content-body h4 {
+        font-size: 1.2rem;
+        margin-top: 1.5rem;
+        color: #34495e;
+    }
+    .page-content-body ul, .page-content-body ol {
+        margin-bottom: 1rem;
+        padding-left: 1.5rem;
+    }
+    .page-content-body ul li, .page-content-body ol li {
+        margin-bottom: 0.5rem;
+    }
+    .page-content-body .info-box {
+        background: #f8f9fa;
+        border-left: 4px solid #0d6efd;
+        padding: 1rem 1.5rem;
+        margin: 1.5rem 0;
+        border-radius: 0.375rem;
+        display: flex;
+        align-items: flex-start;
+    }
+    .page-content-body .info-box i {
+        font-size: 1.5rem;
+        color: #0d6efd;
+        margin-right: 1rem;
+        margin-top: 0.2rem;
+    }
+    .page-content-body .info-box p {
+        margin: 0;
+    }
+    .page-content-body .alert-box {
+        background: #fff3cd;
+        border: 1px solid #ffc107;
+        padding: 1rem 1.5rem;
+        margin: 1.5rem 0;
+        border-radius: 0.375rem;
+        display: flex;
+        align-items: flex-start;
+    }
+    .page-content-body .alert-box i {
+        font-size: 1.5rem;
+        color: #856404;
+        margin-right: 1rem;
+        margin-top: 0.2rem;
+    }
+    .page-content-body .alert-content h5 {
+        color: #856404;
+        margin-bottom: 0.3rem;
+    }
+    .page-content-body .alert-content p {
+        margin: 0;
+    }
+    .page-content-body .notice-box {
+        background: #cce5ff;
+        border: 1px solid #b8daff;
+        padding: 1rem 1.5rem;
+        margin: 1.5rem 0;
+        border-radius: 0.375rem;
+        display: flex;
+        align-items: flex-start;
+    }
+    .page-content-body .notice-box i {
+        font-size: 1.5rem;
+        color: #004085;
+        margin-right: 1rem;
+        margin-top: 0.2rem;
+    }
+    .page-content-body .notice-box p {
+        margin: 0;
+    }
+    .page-content-body .prohibited-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin: 1rem 0;
+    }
+    .page-content-body .prohibited-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #f8f9fa;
+        padding: 0.5rem 1rem;
+        border-radius: 0.375rem;
+    }
+    .page-content-body .prohibited-item i {
+        color: #dc3545;
+        font-size: 1.2rem;
+    }
+    .page-content-body .list-items {
+        list-style: none;
+        padding: 0;
+    }
+    .page-content-body .list-items li {
+        padding: 0.5rem 0;
+        padding-left: 2rem;
+        position: relative;
+    }
+    .page-content-body .list-items li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #28a745;
+        font-weight: bold;
+    }
+    .content-section .feature-box {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 0.5rem;
+        margin: 1rem 0;
+    }
+    .content-section .feature-box i {
+        font-size: 2rem;
+        color: #0d6efd;
+    }
+    .content-section .feature-box .feature-content {
+        flex: 1;
+    }
+    .content-section .feature-box .feature-content h4 {
+        margin: 0 0 0.3rem 0;
+        color: #2c3e50;
+    }
+    .content-section .feature-box .feature-content p {
+        margin: 0;
+        color: #6c757d;
+    }
+    .page-cta .cta-box {
+        background: linear-gradient(135deg, #0d6efd, #0a58ca);
+        color: white;
+        padding: 3rem 2rem;
+        border-radius: 1rem;
+    }
+    .page-cta .cta-box h3 {
+        color: white;
+        margin-bottom: 0.5rem;
+    }
+    .page-cta .cta-box p {
+        color: rgba(255,255,255,0.9);
+        margin-bottom: 1.5rem;
+    }
+    .page-cta .btn-outline-primary {
+        border-color: white;
+        color: white;
+    }
+    .page-cta .btn-outline-primary:hover {
+        background: white;
+        color: #0d6efd;
+    }
+    .faq-section .accordion-button:not(.collapsed) {
+        background: #e7f1ff;
+        color: #0d6efd;
+    }
+    .faq-section .accordion-button i {
+        color: #0d6efd;
+    }
+    .faq-section .accordion-body i {
+        color: #28a745;
+    }
+    @media (max-width: 768px) {
+        .page-content-body .prohibited-list {
+            grid-template-columns: 1fr;
+        }
+        .page-cta .cta-box {
+            padding: 2rem 1rem;
+        }
+    }
+</style>
+
+{% endblock content %}

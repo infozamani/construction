@@ -1,0 +1,145 @@
+{% extends "main-template.html" %}
+{% load static %}
+
+{% block title %}{% if about_content.meta_title %}{{ about_content.meta_title }}{% else %}About Us | Construction Inc.{% endif %}{% endblock title %}
+
+{% block meta_description %}{% if about_content.meta_description %}{{ about_content.meta_description }}{% endif %}{% endblock %}
+
+{% block content %}
+
+<main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">About</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li class="current">About</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="about-content" data-aos="fade-right" data-aos-delay="200">
+                        <h2>{{ about_content.title|default:"Building Excellence Since 1995" }}</h2>
+                        {% if about_content.lead_text %}
+                        <p class="lead">{{ about_content.lead_text }}</p>
+                        {% endif %}
+                        <p>{{ about_content.description|default:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin gravida tortor in magna feugiat, quis faucibus libero commodo." }}</p>
+
+                        <!-- آمارها -->
+                        <div class="achievement-boxes row g-4 mt-4">
+                            {% for stat in about_content.get_statistics_list %}
+                            <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter 1 100|add:200 %}">
+                                <div class="achievement-box">
+                                    <h3>{{ stat.number }}</h3>
+                                    <p>{{ stat.label }}</p>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <div class="col-6 col-md-3">
+                                <div class="achievement-box">
+                                    <h3>25+</h3>
+                                    <p>Years Experience</p>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="achievement-box">
+                                    <h3>500+</h3>
+                                    <p>Projects Completed</p>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="achievement-box">
+                                    <h3>100%</h3>
+                                    <p>Client Satisfaction</p>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="achievement-box">
+                                    <h3>48</h3>
+                                    <p>Team Members</p>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- گواهی‌نامه‌ها -->
+                        {% if about_content.get_certifications_list %}
+                        <div class="certifications mt-5" data-aos="fade-up" data-aos-delay="700">
+                            <h5>Certifications &amp; Partnerships</h5>
+                            <div class="row g-3 align-items-center">
+                                {% for cert in about_content.get_certifications_list %}
+                                <div class="col-4 col-md-3">
+                                    <img src="{{ media_url }}img/construction/{{ cert.image }}" alt="{{ cert.alt }}" class="img-fluid">
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="about-image position-relative" data-aos="fade-left" data-aos-delay="200">
+                        {% if about_content.main_image %}
+                        <img src="{{ about_content.main_image.url }}" alt="{{ about_content.title }}" class="img-fluid main-image rounded">
+                        {% else %}
+                        <img src="{{ media_url }}img/construction/project-3.webp" alt="Construction Team" class="img-fluid main-image rounded">
+                        {% endif %}
+                        
+                        {% if about_content.overlay_image %}
+                        <div class="image-overlay">
+                            <img src="{{ about_content.overlay_image.url }}" alt="Construction Project" class="img-fluid rounded">
+                        </div>
+                        {% endif %}
+                        
+                        {% if about_content.get_statistics_list|length > 0 %}
+                        <div class="experience-badge" data-aos="zoom-in" data-aos-delay="500">
+                            <span>{{ about_content.get_statistics_list.0.number|default:"25+" }}</span>
+                            <p>{{ about_content.get_statistics_list.0.label|default:"Years of Experience" }}</p>
+                        </div>
+                        {% else %}
+                        <div class="experience-badge" data-aos="zoom-in" data-aos-delay="500">
+                            <span>25+</span>
+                            <p>Years of Experience</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- ویژگی‌ها / بخش‌های برجسته -->
+            {% if features %}
+            <div class="row mt-5 pt-5" data-aos="fade-up" data-aos-delay="800">
+                <div class="col-12">
+                    <h3 class="text-center mb-5">Our Core Values</h3>
+                </div>
+                {% for feature in features %}
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="feature-box text-center">
+                        <div class="feature-icon">
+                            <i class="bi {{ feature.icon }}"></i>
+                        </div>
+                        <h4>{{ feature.title }}</h4>
+                        <p>{{ feature.description|truncatewords:15 }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+        </div>
+    </section>
+
+</main>
+
+{% endblock content %}
